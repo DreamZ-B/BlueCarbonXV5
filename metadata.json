@@ -1,0 +1,6 @@
+{
+  "name": "BlueCarbonX",
+  "description": "Otonom deniz çayırı izleme, mavi karbon haritalama, tele-operasyon ve mikro-tohumlama platformu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

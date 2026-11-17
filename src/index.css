@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* PRD v2.2 Section 2 — Strict Leaflet z-index isolation so map layers and floating buttons NEVER appear above modals */
+.bcx-map-wrapper {
+  position: relative !important;
+  isolation: isolate !important;
+  z-index: 10 !important;
+  overflow: hidden !important;
+}
+
+.leaflet-container {
+  position: relative !important;
+  isolation: isolate !important;
+  z-index: 10 !important;
+  font-family: var(--font-sans) !important;
+}
+
+.leaflet-pane,
+.leaflet-map-pane,
+.leaflet-tile-pane,
+.leaflet-overlay-pane,
+.leaflet-shadow-pane,
+.leaflet-marker-pane,
+.leaflet-tooltip-pane,
+.leaflet-popup-pane {
+  z-index: 15 !important;
+}
+
+.leaflet-top,
+.leaflet-bottom,
+.leaflet-control {
+  z-index: 20 !important;
+}
+
+body.bcx-modal-open .bcx-map-overlay-ui,
+body.bcx-modal-open .leaflet-top,
+body.bcx-modal-open .leaflet-bottom {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
